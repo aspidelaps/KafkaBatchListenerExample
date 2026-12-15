@@ -1,21 +1,37 @@
 package org.example.KafkaBatchListenerExample.service;
 
-import lombok.Data;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 @Service
-@Data
 public class NotificationsHistory {
 
-    private Map<UUID, String> notifications = new HashMap<>();
+    private final ConcurrentMap<UUID, String> notifications = new ConcurrentHashMap<>();
+    private final ConcurrentMap<UUID, String> traceParents = new ConcurrentHashMap<>();
 
-    public Integer getSize() {
+    public int getSize() {
         return notifications.size();
     }
 
-    public void save(UUID id, String message) {
+    public void save(UUID id, String message, String traceParent) {
+        if (id == null) {
+            return;
+        }
         notifications.put(id, message);
+        if (traceParent != null) {
+            traceParents.put(id, traceParent);
+        }
+    }
+
+    public Map<UUID, String> getNotifications() {
+        return Map.copyOf(notifications);
+    }
+
+    public Map<UUID, String> getTraceParents() {
+        return Map.copyOf(traceParents);
     }
 }

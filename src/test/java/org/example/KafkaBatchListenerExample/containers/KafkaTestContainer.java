@@ -1,4 +1,4 @@
-package containers;
+package org.example.KafkaBatchListenerExample.containers;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
